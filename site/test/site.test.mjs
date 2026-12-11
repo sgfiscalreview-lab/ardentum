@@ -1,18 +1,21 @@
 // Builds the site twice, from the content as it stands and from a copy with one post added,
 // then checks the built files: which pages exist, the menu, the research links, that every
-// link and picture points to a real file, and that no page runs JavaScript.
+// link and picture points to a real file, and that no page runs JavaScript. The last checks
+// open the pages in a browser, and are skipped where Playwright is not installed.
 import { before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { createRequire } from 'node:module';
 import { dirname, join, relative, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ASTRO = join(SITE, 'node_modules', 'astro', 'bin', 'astro.mjs');
 const DIST = join(SITE, 'dist');
 let withPost; // the build made from the copy with a post
+let copyKeptToItself; // whether that build left the site's own content cache alone
 
 function build(outDir, env = {}) {
   execFileSync(process.execPath, [ASTRO, 'build', '--outDir', outDir], {
@@ -33,7 +36,10 @@ before(() => {
       '<img src="images/ardentum-frontier.png" alt="A picture">\n',
   );
   withPost = join(copy, 'dist');
+  const store = join(SITE, 'node_modules', '.astro', 'data-store.json');
+  const storeBefore = readFileSync(store, 'utf8');
   build(withPost, { SITE_CONTENT: join(copy, 'content') });
+  copyKeptToItself = readFileSync(store, 'utf8') === storeBefore;
 });
 
 const read = (dir, file) => readFileSync(join(dir, file), 'utf8');
@@ -63,6 +69,10 @@ function brokenLinks(dir) {
   }
   return broken;
 }
+
+test('the build from the copy keeps its own cache, so it never mixes with the real content', () => {
+  assert.equal(copyKeptToItself, true);
+});
 
 test('every page of the site is built', () => {
   for (const file of ['index.html', 'ardentum.html', 'research.html', 'awards.html', 'now.html', '404.html']) {
@@ -100,3 +110,63 @@ test('no page runs JavaScript', () => {
     assert.doesNotMatch(readFileSync(file, 'utf8'), /<script/i, file);
   }
 });
+
+let chromium = null;
+try {
+  ({ chromium } = createRequire(import.meta.url)('playwright'));
+} catch {
+  // No browser here: the checks below are skipped.
+}
+const browserCheck = { skip: chromium ? false : 'Playwright is not installed' };
+const PAGES = ['index.html', 'ardentum.html', 'research.html', 'awards.html', 'now.html', '404.html'];
+
+async function withBrowser(work) {
+  const browser = await chromium.launch();
+  try {
+    await work(browser);
+  } finally {
+    await browser.close();
+  }
+}
+
+test('nothing sticks out sideways on a phone or a laptop', browserCheck, () =>
+  withBrowser(async (browser) => {
+    for (const [width, height] of [
+      [360, 800],
+      [1280, 900],
+    ]) {
+      const page = await browser.newPage({ viewport: { width, height } });
+      for (const file of PAGES) {
+        await page.goto(pathToFileURL(join(DIST, file)).href);
+        const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+        assert.ok(scrollWidth <= width, `${file} is ${scrollWidth}px wide in a ${width}px window`);
+        // Something too wide on the left is cut off rather than scrolled to, so check edges too.
+        const cutOff = await page.evaluate(() =>
+          [...document.querySelectorAll('body *')]
+            .filter((el) => {
+              const box = el.getBoundingClientRect();
+              return box.width > 0 && (box.left < -0.5 || box.right > innerWidth + 0.5);
+            })
+            .map((el) => `${el.tagName.toLowerCase()}.${el.className}`),
+        );
+        assert.deepEqual(cutOff, [], `${file} in a ${width}px window`);
+      }
+      await page.close();
+    }
+  }),
+);
+
+test('the picture draws itself in, and is all there at once under reduced motion', browserCheck, () =>
+  withBrowser(async (browser) => {
+    const markOpacity = () => getComputedStyle(document.querySelector('.fx .tp')).opacity;
+    const moving = await browser.newPage();
+    await moving.goto(pathToFileURL(join(DIST, 'index.html')).href);
+    assert.equal(await moving.evaluate(markOpacity), '0');
+    await moving.waitForFunction(() => getComputedStyle(document.querySelector('.fx .tp')).opacity === '1', null, {
+      timeout: 6000,
+    });
+    const still = await browser.newPage({ reducedMotion: 'reduce' });
+    await still.goto(pathToFileURL(join(DIST, 'index.html')).href);
+    assert.equal(await still.evaluate(markOpacity), '1');
+  }),
+);

@@ -52,3 +52,10 @@ test('listGaps skips links, images, references, inline code and code blocks', ()
   ].join('\n');
   assert.deepEqual(listGaps(source), [{ line: 7, text: '[gap]' }]);
 });
+
+test('a gap followed by a colon is still a gap', () => {
+  assert.equal(markGaps('<p>As of [month and year]:</p>'), '<p>As of <span class="slot">[month and year]</span>:</p>');
+  assert.deepEqual(listGaps('As of [month and year]:\n[ref]: https://example.com\n'), [
+    { line: 1, text: '[month and year]' },
+  ]);
+});

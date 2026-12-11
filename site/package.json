@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/gaps.mjs --summary && astro build",
     "preview": "astro preview",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "gaps": "node scripts/gaps.mjs"
   },
   "engines": {
     "node": ">=22.23.4"

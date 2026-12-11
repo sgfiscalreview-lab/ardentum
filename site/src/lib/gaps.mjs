@@ -2,8 +2,8 @@
 // each gap as a dashed slot, and `npm run gaps` lists them, so nothing is left unfilled by
 // accident.
 
-/** Square-bracketed text with at least one visible character, not followed by ( [ or : */
-export const GAP_RE = /\[([^\[\]\n]*[^\s\[\]][^\[\]\n]*)\](?![(\[:])/g;
+/** Square-bracketed text with at least one visible character, not followed by ( or [ */
+export const GAP_RE = /\[([^\[\]\n]*[^\s\[\]][^\[\]\n]*)\](?![(\[])/g;
 
 const SKIP = new Set(['a', 'code', 'pre', 'script', 'style']);
 
