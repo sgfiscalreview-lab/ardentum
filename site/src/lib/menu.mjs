@@ -25,6 +25,7 @@ export function footerLinks(data) {
     let href = text;
     if (new RegExp(GAP_RE.source).test(text)) href = null;
     else if (key === 'email' && !text.startsWith('mailto:')) href = `mailto:${text}`;
+    else if (key !== 'email' && !/^[a-z][a-z0-9+.-]*:/i.test(text)) href = `https://${text.replace(/^\/+/, '')}`;
     return [{ label, href, text }];
   });
 }

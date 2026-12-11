@@ -44,3 +44,10 @@ test('footer links keep web addresses as they are', () => {
     { label: 'GitHub', href: 'https://github.com/someone', text: 'https://github.com/someone' },
   ]);
 });
+
+test('footer links written without https:// still go to the web address', () => {
+  assert.deepEqual(footerLinks({ github: 'github.com/someone', linkedin: 'www.linkedin.com/in/someone' }), [
+    { label: 'GitHub', href: 'https://github.com/someone', text: 'github.com/someone' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/someone', text: 'www.linkedin.com/in/someone' },
+  ]);
+});
