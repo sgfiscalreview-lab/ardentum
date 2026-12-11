@@ -310,3 +310,86 @@ footer a:hover {
 footer .sep {
   color: var(--faint);
 }
+
+/* Rows of details, such as "code:  github.com/…", under a page's introduction. */
+
+.label a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.label a:hover {
+  color: var(--ink);
+}
+
+.prose dl.meta {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 2px 16px;
+  align-items: baseline;
+}
+
+.prose dl.meta dt {
+  font: 15px/1.6 var(--mono);
+  color: var(--muted);
+}
+
+.prose dl.meta dd {
+  margin: 0;
+  font-size: 18px;
+}
+
+/* Screenshots side by side, one above the other on a phone. */
+
+.prose .shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  margin-top: 28px;
+}
+
+.prose .shots img {
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .prose .shots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The posts on the Writing page, each with its date. */
+
+.posts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 28px 0 0;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+main .posts > li {
+  display: grid;
+  grid-template-columns: 7em minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding-left: 0;
+}
+
+main .posts > li::before {
+  content: none;
+}
+
+.posts time {
+  font: 15px/1.5 var(--mono);
+  color: var(--muted);
+}
+
+@media (max-width: 480px) {
+  main .posts > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}

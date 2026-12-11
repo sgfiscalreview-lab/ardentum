@@ -1,0 +1,48 @@
+---
+// One page for each file in content/pages: a small /label, the headline, then the text.
+// The Writing page also lists the posts, newest first, and is only built once one exists.
+import { getCollection, getEntry } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import { fixLinks, prefixFor, rel } from '../lib/paths.mjs';
+import { markGaps, slotText } from '../lib/gaps.mjs';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('writing');
+  const pages = await getCollection('pages');
+  return pages
+    .filter((page) => page.id !== 'writing' || posts.length > 0)
+    .map((page) => ({ params: { slug: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const home = await getEntry('home', 'home');
+const here = Astro.url.pathname;
+const html = markGaps(fixLinks(page.rendered?.html ?? '', prefixFor(here)));
+const posts =
+  page.id === 'writing'
+    ? (await getCollection('writing')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+    : [];
+const day = (date) => date.toISOString().slice(0, 10);
+---
+
+<Page
+  title={`${page.data.title} · ${home.data.name}`}
+  description={page.data.description ?? home.data.description}
+  active={page.id}
+>
+  <div class="label">/{page.id}</div>
+  <h1 set:html={slotText(page.data.heading ?? page.data.title)} />
+  <div class="prose" set:html={html} />
+  {
+    posts.length > 0 && (
+      <ul class="posts">
+        {posts.map((post) => (
+          <li>
+            <time datetime={day(post.data.date)}>{day(post.data.date)}</time>
+            <a href={rel(here, `writing/${post.id}.html`)} set:html={slotText(post.data.title)} />
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</Page>
