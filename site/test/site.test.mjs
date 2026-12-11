@@ -1,6 +1,7 @@
 // Builds the site twice, from the content as it stands and from a copy with one post added,
-// then checks the built files: which pages exist, the menu, the research links, that every
-// link and picture points to a real file, and that no page runs JavaScript. The last checks
+// then checks the built files: that every page in content/pages exists, the menu, the
+// research links, that every link and picture points to a real file (and a link to a part of
+// a page to a heading that is there), and that no page runs JavaScript. The last checks
 // open the pages in a browser, and are skipped where Playwright is not installed.
 import { before, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -55,38 +56,78 @@ function htmlFiles(dir) {
     .map((name) => join(dir, name));
 }
 
-/** Links and pictures in the built pages that do not point to a file in `dir`. */
+/**
+ * Links and pictures in the built pages that do not point to a file in `dir`, and links to a
+ * part of a page (`work.html#kristal`) where that page has nothing with that id.
+ */
 function brokenLinks(dir) {
   const broken = [];
   for (const file of htmlFiles(dir)) {
     for (const [, value] of readFileSync(file, 'utf8').matchAll(/\s(?:href|src)="([^"]*)"/g)) {
-      const path = value.split(/[?#]/)[0];
-      if (!path || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(path)) continue;
-      const target = path.startsWith('/') ? join(dir, path) : join(dirname(file), path);
-      const found = existsSync(target) && (statSync(target).isFile() || existsSync(join(target, 'index.html')));
+      const [path, fragment] = [value.split(/[?#]/)[0], value.split('#')[1]];
+      if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(path)) continue;
+      const target = !path ? file : path.startsWith('/') ? join(dir, path) : join(dirname(file), path);
+      let found = existsSync(target) && (statSync(target).isFile() || existsSync(join(target, 'index.html')));
+      if (found && fragment) {
+        const page = statSync(target).isFile() ? target : join(target, 'index.html');
+        found = readFileSync(page, 'utf8').includes(` id="${fragment}"`);
+      }
       if (!found) broken.push(`${relative(dir, file)} → ${value}`);
     }
   }
   return broken;
 }
 
+/** The pages in content/pages, each with the title and menu number from the top of its file. */
+function contentPages() {
+  const dir = join(SITE, 'content', 'pages');
+  return readdirSync(dir)
+    .filter((name) => name.endsWith('.md') && !name.startsWith('_'))
+    .map((name) => {
+      const top = /^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(join(dir, name), 'utf8'))[1];
+      const field = (key) => new RegExp(`^${key}:[ \\t]*(.*?)[ \\t]*$`, 'm').exec(top)?.[1].replace(/^(["'])(.*)\1$/, '$2');
+      const menu = field('menu');
+      return { id: name.slice(0, -3), title: field('title'), menu: menu === undefined ? undefined : Number(menu) };
+    });
+}
+
+/** The menu the content asks for: Home, then every page with a menu number, in that order. */
+function expectedMenu({ withWriting }) {
+  const listed = contentPages()
+    .filter((p) => p.menu !== undefined && (withWriting || p.id !== 'writing'))
+    .sort((a, b) => a.menu - b.menu || a.title.localeCompare(b.title));
+  return ['Home', ...listed.map((p) => p.title)];
+}
+
+/** Every page the site should have when there are no posts. */
+const builtPages = () => [
+  'index.html',
+  ...contentPages()
+    .filter((p) => p.id !== 'writing')
+    .map((p) => `${p.id}.html`),
+  '404.html',
+];
+
 test('the build from the copy keeps its own cache, so it never mixes with the real content', () => {
   assert.equal(copyKeptToItself, true);
 });
 
-test('every page of the site is built', () => {
-  for (const file of ['index.html', 'ardentum.html', 'research.html', 'awards.html', 'now.html', '404.html']) {
+test('every page in content/pages is built, with the home page and the missing-page page', () => {
+  assert.ok(builtPages().length > 3, 'no pages found in content/pages');
+  for (const file of builtPages()) {
     assert.ok(existsSync(join(DIST, file)), `${file} is missing`);
   }
 });
 
-test('with no posts, Writing is left out of the menu and not built', () => {
-  assert.deepEqual(menuOf(read(DIST, 'index.html')), ['Home', 'Ardentum', 'Research', 'Awards', 'Now']);
+test('with no posts, the menu follows the menu numbers, and Writing is left out and not built', () => {
+  assert.deepEqual(menuOf(read(DIST, 'index.html')), expectedMenu({ withWriting: false }));
   assert.equal(existsSync(join(DIST, 'writing.html')), false);
 });
 
-test('with a post, Writing comes after Awards and lists the post with its date', () => {
-  assert.deepEqual(menuOf(read(withPost, 'index.html')), ['Home', 'Ardentum', 'Research', 'Awards', 'Writing', 'Now']);
+test('with a post, Writing takes its place in the menu and lists the post with its date', () => {
+  const menu = menuOf(read(withPost, 'index.html'));
+  assert.deepEqual(menu, expectedMenu({ withWriting: true }));
+  assert.ok(menu.includes('Writing'));
   const writing = read(withPost, 'writing.html');
   assert.match(writing, /href="writing\/a-first-post\.html"/);
   assert.match(writing, /2026-12-01/);
@@ -100,7 +141,14 @@ test('the research page links to all three study notes', () => {
   }
 });
 
-test('every link and picture points to a file that exists, from every page', () => {
+test('the link check notices a link to a heading that is not on the page', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'site-links-'));
+  writeFileSync(join(dir, 'a.html'), '<a href="b.html#there">x</a> <a href="b.html#gone">y</a> <a href="#nowhere">z</a>');
+  writeFileSync(join(dir, 'b.html'), '<h2 id="there">There</h2>');
+  assert.deepEqual(brokenLinks(dir), ['a.html → b.html#gone', 'a.html → #nowhere']);
+});
+
+test('every link and picture points to something that exists, from every page', () => {
   assert.deepEqual(brokenLinks(DIST), []);
   assert.deepEqual(brokenLinks(withPost), []);
 });
@@ -118,7 +166,7 @@ try {
   // No browser here: the checks below are skipped.
 }
 const browserCheck = { skip: chromium ? false : 'Playwright is not installed' };
-const PAGES = ['index.html', 'ardentum.html', 'research.html', 'awards.html', 'now.html', '404.html'];
+const PAGES = builtPages();
 
 async function withBrowser(work) {
   const browser = await chromium.launch();
