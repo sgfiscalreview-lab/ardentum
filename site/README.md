@@ -21,7 +21,7 @@ round brackets, `[like this](research.html)`, are a link, not a gap.
 | File | What it holds |
 |---|---|
 | `content/home.md` | Your name, email and links, and the home page |
-| `content/pages/*.md` | One file per page: Ardentum, Research, Awards, Writing, Now |
+| `content/pages/*.md` | One file per page: Ardentum, Research, Ventures, Work, Community, Awards, Writing, Now |
 | `content/writing/*.md` | Posts for the Writing page |
 
 ## Adding a side of you
@@ -76,7 +76,8 @@ npm run dev
 
 The site opens at http://localhost:4321 and updates as you save. `npm run build` writes the
 finished site to `dist/`, and `dist/index.html` also opens straight from the folder.
-`npm test` builds the site and checks it: every page, the menu, every link and picture, and,
+`npm test` builds the site and checks it: every page, the menu, every link and picture
+(including links to a heading on another page, such as `work.html#kristalai`), and,
 where Playwright is installed, how the pages look on a phone.
 
 ## Putting it online

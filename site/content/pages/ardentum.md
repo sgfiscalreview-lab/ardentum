@@ -7,7 +7,7 @@ description: Ardentum is a free, open-source web platform for building, optimisi
 
 Ardentum is a free web platform for building, optimising, simulating and backtesting investment portfolios. Every result comes with the mathematics, the assumptions and the limitations behind it, so you can see why a portfolio looks the way it does and how far to trust it.
 
-[why you started Ardentum, in two or three sentences]
+It began as an ESG model that only ran on my own computer. I turned it into a full platform with a web app, and I'm now having the model validated through industry testing. [why you started Ardentum, in a sentence or two]
 
 <dl class="meta">
 <dt>try it:</dt><dd><a href="https://ardentum-frontend.pages.dev">ardentum-frontend.pages.dev</a></dd>
@@ -21,7 +21,7 @@ Ardentum is a free web platform for building, optimising, simulating and backtes
 - **Simulates** the future with Monte Carlo, including contributions, withdrawals and the chance of running out of money.
 - **Backtests** walk-forward, with no look-ahead and with transaction costs.
 - **Replays** seven crashes since 1929, and measures exposure to the Fama-French factors.
-- **Teaches**, with methodology pages that show every formula, a glossary, a guided tour and a [45-minute classroom lesson](https://ardentum-frontend.pages.dev/classroom) with a printable worksheet.
+- **Teaches**, with methodology pages that show every formula, a glossary, a guided tour and a [45-minute classroom lesson](https://ardentum-frontend.pages.dev/classroom) with a printable worksheet. With an Indian NGO, I've used it to teach underserved students about investing, with worksheets for their classrooms.
 
 It runs on free public data: US industry returns since 1926 from the Kenneth R. French Data Library, ECB exchange rates and open ESG scores from WikiRate.
 
@@ -32,7 +32,7 @@ It runs on free public data: US industry returns since 1926 from the Kenneth R. 
 
 ## How it's checked
 
-Every financial calculation is tested against an independent answer: a closed-form solution, SciPy, scikit-learn, PyPortfolioOpt, a brute-force search, statsmodels or the KKT optimality conditions. Backtests are tested for look-ahead: changing any future return must not change a past decision. When a result is undefined, Ardentum says why instead of showing a number.
+Every financial calculation is tested against an independent answer: a closed-form solution, SciPy, scikit-learn, PyPortfolioOpt, a brute-force search, statsmodels or the KKT optimality conditions. Backtests are tested for look-ahead: changing any future return must not change a past decision. When a result is undefined, Ardentum says why instead of showing a number. There are 650+ automated tests, and 42 live checks run every day.
 
 ## What I learned
 

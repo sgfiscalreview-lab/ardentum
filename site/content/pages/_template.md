@@ -10,7 +10,7 @@ title: "[the page's name in the menu]"
 heading: "[one line that sums the page up]"
 # Where the page sits in the menu, counting from the left after Home. Leave it out to keep
 # the page out of the menu.
-menu: 6
+menu: 9
 # One line for search results and link previews. Leave it out to use the home page's.
 description: "[one line about this page]"
 ---
