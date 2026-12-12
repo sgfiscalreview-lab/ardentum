@@ -5,7 +5,7 @@ menu: 4
 description: Internships at the World Bank Group, Kristal.AI, the Brooklyn Youth Charitable Investment Group, the Finance Department of Madhya Pradesh and Finlo.ai.
 ---
 
-Next: a four-month internship in quantitative research at an investment firm.
+Two sides of how money works: how governments plan and spend it, and how businesses and investors put it to work. Next: a four-month internship in quantitative research at an investment firm.
 
 ## World Bank Group
 

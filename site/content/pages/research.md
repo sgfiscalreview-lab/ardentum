@@ -5,6 +5,8 @@ menu: 2
 description: Papers on Singapore's welfare schemes and on AI model efficiency, and three reproducible portfolio studies built on Ardentum.
 ---
 
+Each piece asks whether something does what it promises for the people relying on it: a welfare scheme for the households it's meant to help, a lighter AI model for people without powerful computers, and an optimised portfolio for the investor who trusts it.
+
 ## Papers
 
 ### Comparing Singapore's welfare schemes

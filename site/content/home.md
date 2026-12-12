@@ -14,12 +14,14 @@ Hey, I'm Atharv Gupta. I'm on a gap year in Singapore, applying to study economi
 
 I'm building [Ardentum](ardentum.html), a portfolio lab that explains its own maths. *Free and open source.*
 
+Most of what I do comes back to one question: what keeps money, and the know-how to use it, from getting to the people who need it?
+
 ## So far
 
-- Co-founded [HoopsNHorizons](ventures.html#hoopsnhorizons), a basketball academy for kids aged 7 to 13: 50+ kids coached over 800+ sessions.
-- Co-founded [Binary Bankers](ventures.html#binary-bankers), a finance platform with 20,000+ blog readers, a podcast and a stock competition for students in 6 countries.
+- Published [a paper](research.html) on how well Singapore's welfare schemes reach the people who need them, which won CREST Gold, and three reproducible studies with Ardentum.
 - [Interned](work.html) at the World Bank Group, the Finance Department of Madhya Pradesh and Kristal.AI.
-- Published [a paper](research.html) on Singapore's welfare schemes that won CREST Gold, and three reproducible studies with Ardentum.
+- Co-founded [Binary Bankers](ventures.html#binary-bankers), a finance platform with 20,000+ blog readers, a podcast and a stock competition for students in 6 countries.
+- Co-founded [HoopsNHorizons](ventures.html#hoopsnhorizons), a basketball academy for kids aged 7 to 13: 50+ kids coached over 800+ sessions, and $4,000+ of its profits given to causes in rural India.
 - Led a 10-person team that supported [300+ migrant workers](community.html#lights-of-dignity) in Singapore, raising $6,000+ over three years.
 - Started [a business](ventures.html#clumstantine-toys-and-sports) selling sports equipment and games in 2022: $15,000 in revenue from 250+ customers.
 - Self-taught [guitarist](community.html#guitar) for 9+ years. I've taught 15 beginners for free.

@@ -5,7 +5,7 @@ menu: 3
 description: HoopsNHorizons, a basketball academy for kids; Binary Bankers, a finance platform; and Clumstantine Toys and Sports, a small business.
 ---
 
-Besides [Ardentum](ardentum.html), I started three things.
+Besides [Ardentum](ardentum.html), I started three things. Each began with something people couldn't easily get: proper training for young basketball players, practical finance explained plainly, and sports equipment during the COVID shortages.
 
 ## HoopsNHorizons
 

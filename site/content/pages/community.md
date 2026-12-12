@@ -5,7 +5,7 @@ menu: 5
 description: A Diwali drive for Singapore's migrant workers, a youth mental-health chapter, fundraising for the National Kidney Foundation, and teaching guitar.
 ---
 
-Two of the things I started give back too: HoopsNHorizons funds laptops and instruments in rural India, and Binary Bankers runs workshops for senior citizens. Both are on [ventures](ventures.html).
+Most of this is about getting help to people who usually go without it: migrant workers at Diwali, teenagers who need someone to talk to, and beginners who can't pay for guitar lessons. Two of the things I started give back too: HoopsNHorizons funds laptops and instruments in rural India, and Binary Bankers runs workshops for senior citizens. Both are on [ventures](ventures.html).
 
 ## Lights of Dignity
 
