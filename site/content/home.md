@@ -3,9 +3,9 @@
 # included, and keep the quotes around each value. Leave a link empty ("") to hide it.
 name: "Atharv Gupta"
 description: "Atharv Gupta builds Ardentum, coaches basketball, writes about finance and is applying to study economics."
-email: "[your email]"
+email: "atharvg8.lko@gmail.com"
 github: "https://github.com/clumstantine"
-linkedin: "[your LinkedIn link]"
+linkedin: "https://www.linkedin.com/in/atharv-gupta-209013370/"
 # Every letter shows in lowercase, like a notebook. Change true to false to turn that off.
 lowercase: true
 ---
