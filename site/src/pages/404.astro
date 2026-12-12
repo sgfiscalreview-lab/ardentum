@@ -1,0 +1,16 @@
+---
+// Shown for an address that does not exist. Hosts serve it at any depth, so its links
+// start from the site root.
+import { getEntry } from 'astro:content';
+import Page from '../layouts/Page.astro';
+
+const home = await getEntry('home', 'home');
+---
+
+<Page title={`Page not found · ${home.data.name}`} active="" absolute>
+  <div class="label">/404</div>
+  <h1>This page doesn't exist</h1>
+  <div class="prose">
+    <p>It may have moved. <a href="/index.html">Go to the home page</a>.</p>
+  </div>
+</Page>

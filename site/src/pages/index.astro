@@ -1,0 +1,16 @@
+---
+// The home page: the picture, then content/home.md.
+import { getEntry } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import Frontier from '../components/Frontier.astro';
+import { fixLinks, prefixFor } from '../lib/paths.mjs';
+import { markGaps } from '../lib/gaps.mjs';
+
+const home = await getEntry('home', 'home');
+const html = markGaps(fixLinks(home.rendered?.html ?? '', prefixFor(Astro.url.pathname)));
+---
+
+<Page title={home.data.name} description={home.data.description} active="home">
+  <div class="hero"><Frontier /></div>
+  <div class="home" set:html={html} />
+</Page>

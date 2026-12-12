@@ -1,0 +1,30 @@
+---
+// The efficient frontier drawn in text (see src/lib/frontier.mjs). Each character fades in
+// after its own delay, so the picture draws itself once when the page opens. The rows are
+// built as HTML strings so that their runs of spaces reach the page exactly as drawn.
+import { drawFrontier } from '../lib/frontier.mjs';
+
+const { rows } = drawFrontier();
+const escape = (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[ch] ?? ch;
+
+const lines = rows.map((row) => {
+  const end = row.findLastIndex((cell) => cell.ch !== ' ') + 1;
+  const runs = [];
+  for (const cell of row.slice(0, end)) {
+    const last = runs.at(-1);
+    if (last && last.cls === cell.cls && last.delay === cell.delay) last.text += escape(cell.ch);
+    else runs.push({ cls: cell.cls, delay: cell.delay, text: escape(cell.ch) });
+  }
+  return runs
+    .map((run) => (run.cls ? `<span class="${run.cls}" style="--d:${run.delay}ms">${run.text}</span>` : run.text))
+    .join('');
+});
+---
+
+<div
+  class="fx"
+  role="img"
+  aria-label="An efficient frontier drawn in text: a cloud of possible portfolios, the curve along their upper edge, and the line from the risk-free rate that touches it at the best portfolio, marked @."
+>
+  {lines.map((html) => <div class="r" set:html={html} />)}
+</div>

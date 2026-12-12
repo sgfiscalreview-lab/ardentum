@@ -1,0 +1,79 @@
+---
+// One layout for every page: the paper, the menu, the page's own content and the footer.
+// Links are relative, so the built files work on any host and straight from a folder. The
+// 404 page, which hosts serve at any address, passes `absolute` to link from the site root.
+import { getCollection, getEntry } from 'astro:content';
+import { rel } from '../lib/paths.mjs';
+import { buildMenu, footerLinks } from '../lib/menu.mjs';
+import '../styles/site.css';
+
+const { title, description = '', active, absolute = false } = Astro.props;
+
+const home = await getEntry('home', 'home');
+const pages = await getCollection('pages');
+const posts = await getCollection('writing');
+const menu = buildMenu(
+  pages.map((page) => ({ id: page.id, title: page.data.title, menu: page.data.menu })),
+  posts.length,
+);
+const footer = footerLinks(home.data);
+const link = (target) => (absolute ? `/${target}` : rel(Astro.url.pathname, target));
+const fonts =
+  'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta name="theme-color" content="#fdfdfb" />
+    <link rel="icon" type="image/svg+xml" href={link('favicon.svg')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={fonts} />
+  </head>
+  <body class={home.data.lowercase ? 'lower' : undefined}>
+    <div class="wrap">
+      <nav aria-label="Main">
+        {
+          menu.map((item) => (
+            <a href={link(item.href)} aria-current={item.id === active ? 'page' : undefined}>
+              {item.title}
+            </a>
+          ))
+        }
+      </nav>
+      <main>
+        <slot />
+      </main>
+      {
+        footer.length > 0 && (
+          <footer>
+            {footer.map((item, i) => (
+              <Fragment>
+                {i > 0 && (
+                  <span class="sep" aria-hidden="true">
+                    ·
+                  </span>
+                )}
+                {item.href ? (
+                  <a href={item.href}>{item.label}</a>
+                ) : (
+                  <span class="slot" title={item.text}>
+                    {item.label}
+                  </span>
+                )}
+              </Fragment>
+            ))}
+          </footer>
+        )
+      }
+    </div>
+  </body>
+</html>

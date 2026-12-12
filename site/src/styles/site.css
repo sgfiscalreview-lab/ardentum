@@ -1,0 +1,399 @@
+/* The look of mockup C: squared maths paper with a red margin line, navy for links and
+   the picture, and a red mark on the best portfolio. */
+
+:root {
+  --paper: #fdfdfb;
+  --ink: #1d1e20;
+  --muted: #66635c;
+  --faint: #b9b5ab;
+  --accent: #1f4f82;
+  --accent-hover: #183f69;
+  --rule: rgba(29, 30, 32, 0.12);
+  --serif: 'Newsreader', Georgia, serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, rgba(31, 79, 130, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 79, 130, 0.13) 1px, transparent 1px),
+    linear-gradient(to right, rgba(31, 79, 130, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 79, 130, 0.06) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  color: var(--ink);
+  font-family: var(--serif);
+  line-height: 1.5;
+}
+
+/* The red margin line, left of the text, on screens wide enough to have a margin. */
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 482px);
+  width: 2px;
+  background: rgba(214, 69, 65, 0.42);
+  pointer-events: none;
+}
+
+@media (max-width: 1000px) {
+  body::before {
+    display: none;
+  }
+}
+
+/* "lowercase: true" in content/home.md. Code keeps its letters as written. */
+.lower {
+  text-transform: lowercase;
+}
+
+.lower :is(code, pre, kbd, samp) {
+  text-transform: none;
+}
+
+.wrap {
+  position: relative;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 28px clamp(18px, 5vw, 40px) 56px;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* A gap still to fill in: any [text in square brackets] that is not a link. */
+.slot {
+  color: var(--muted);
+  border-bottom: 1px dashed rgba(102, 99, 92, 0.5);
+}
+
+/* Menu */
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  font: 15px/1.5 var(--mono);
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--ink);
+}
+
+nav a[aria-current='page'] {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* The picture: an efficient frontier in text, drawn in once when the page opens. */
+
+.hero {
+  margin-top: 64px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.fx {
+  font: clamp(6px, 1.35vw, 13px) / 1.3 var(--mono);
+  text-transform: none;
+}
+
+.fx .r {
+  min-height: 1.3em;
+  white-space: pre;
+}
+
+.ax { color: #b9b5ab; }
+.lb { color: #66635c; }
+.pt { color: #a29e94; }
+.fr { color: #1f4f82; }
+.fi { color: #7d95b5; }
+.cm { color: #8c8a84; }
+.tp { color: #c0392b; }
+
+@keyframes ink {
+  from {
+    opacity: 0;
+  }
+}
+
+.fx span {
+  animation: ink 0.4s ease-out var(--d, 0ms) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx span {
+    animation: none;
+  }
+}
+
+/* Lists: navy bullets everywhere. */
+
+main ul {
+  padding: 0;
+  list-style: none;
+}
+
+main ul > li {
+  position: relative;
+  padding-left: 1.15em;
+}
+
+main ul > li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+/* Home: the introduction, a label, one line per side of you, and a motto. */
+
+.home {
+  margin-top: 64px;
+}
+
+.home > p {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.65;
+}
+
+.home > p + p {
+  margin-top: 14px;
+}
+
+/* *Text in single stars* on the home page shows in grey, like a quiet afterthought. */
+.home em {
+  font-style: normal;
+  color: var(--muted);
+}
+
+.home > h2 {
+  margin: 60px 0 0;
+  font: 400 15px/1.5 var(--mono);
+  color: var(--muted);
+}
+
+.home > ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 22px 0 0;
+  font-size: 20px;
+  line-height: 1.55;
+}
+
+.home > blockquote {
+  margin: 60px 0 0;
+  font-size: 20px;
+  font-style: italic;
+}
+
+.home > blockquote p {
+  margin: 0;
+}
+
+/* Every other page: a small label, a title, then the text. */
+
+.label {
+  margin-top: 64px;
+  font: 15px/1.5 var(--mono);
+  color: var(--muted);
+}
+
+h1 {
+  margin: 10px 0 0;
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.prose {
+  margin-top: 28px;
+  font-size: 19px;
+  line-height: 1.65;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose :is(p, ul, ol, dl, blockquote, figure, table) {
+  margin: 18px 0 0;
+}
+
+.prose li + li {
+  margin-top: 8px;
+}
+
+.prose h2 {
+  margin: 48px 0 0;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.prose h3 {
+  margin: 32px 0 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.prose blockquote {
+  font-style: italic;
+}
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-top: 24px;
+  border: 1px solid var(--rule);
+}
+
+.prose hr {
+  margin: 40px 0 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+/* Footer */
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  margin-top: 72px;
+  padding-top: 26px;
+  border-top: 1px solid var(--rule);
+  font: 15px/1.5 var(--mono);
+  color: var(--muted);
+}
+
+footer a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: var(--ink);
+}
+
+footer .sep {
+  color: var(--faint);
+}
+
+/* Rows of details, such as "code:  github.com/…", under a page's introduction. */
+
+.label a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.label a:hover {
+  color: var(--ink);
+}
+
+.prose dl.meta {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 2px 16px;
+  align-items: baseline;
+}
+
+.prose dl.meta dt {
+  font: 15px/1.6 var(--mono);
+  color: var(--muted);
+}
+
+.prose dl.meta dd {
+  margin: 0;
+  font-size: 18px;
+}
+
+/* Screenshots side by side, one above the other on a phone. */
+
+.prose .shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  margin-top: 28px;
+}
+
+.prose .shots img {
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .prose .shots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The posts on the Writing page, each with its date. */
+
+.posts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 28px 0 0;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+main .posts > li {
+  display: grid;
+  grid-template-columns: 7em minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding-left: 0;
+}
+
+main .posts > li::before {
+  content: none;
+}
+
+.posts time {
+  font: 15px/1.5 var(--mono);
+  color: var(--muted);
+}
+
+@media (max-width: 480px) {
+  main .posts > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}

@@ -1,0 +1,28 @@
+---
+// One page for each post in content/writing.
+import { getCollection, getEntry } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import { fixLinks, prefixFor, rel } from '../../lib/paths.mjs';
+import { markGaps, slotText } from '../../lib/gaps.mjs';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('writing');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const home = await getEntry('home', 'home');
+const here = Astro.url.pathname;
+const html = markGaps(fixLinks(post.rendered?.html ?? '', prefixFor(here)));
+const day = post.data.date.toISOString().slice(0, 10);
+---
+
+<Page
+  title={`${post.data.title} · ${home.data.name}`}
+  description={post.data.description ?? home.data.description}
+  active="writing"
+>
+  <div class="label"><a href={rel(here, 'writing.html')}>/writing</a> · <time datetime={day}>{day}</time></div>
+  <h1 set:html={slotText(post.data.title)} />
+  <div class="prose" set:html={html} />
+</Page>
