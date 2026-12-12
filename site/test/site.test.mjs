@@ -204,6 +204,20 @@ test('nothing sticks out sideways on a phone or a laptop', browserCheck, () =>
   }),
 );
 
+test('the paragraphs at the top of the home page have space between them', browserCheck, () =>
+  withBrowser(async (browser) => {
+    const page = await browser.newPage();
+    await page.goto(pathToFileURL(join(DIST, 'index.html')).href);
+    const gaps = await page.evaluate(() => {
+      const paragraphs = [...document.querySelectorAll('.home > p')];
+      return paragraphs
+        .slice(1)
+        .map((p, i) => Math.round(p.getBoundingClientRect().top - paragraphs[i].getBoundingClientRect().bottom));
+    });
+    for (const gap of gaps) assert.ok(gap >= 8, `two paragraphs are only ${gap}px apart`);
+  }),
+);
+
 test('the picture draws itself in, and is all there at once under reduced motion', browserCheck, () =>
   withBrowser(async (browser) => {
     const markOpacity = () => getComputedStyle(document.querySelector('.fx .tp')).opacity;

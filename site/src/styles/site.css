@@ -188,6 +188,10 @@ main ul > li::before {
   line-height: 1.65;
 }
 
+.home > p + p {
+  margin-top: 14px;
+}
+
 /* *Text in single stars* on the home page shows in grey, like a quiet afterthought. */
 .home em {
   font-style: normal;
